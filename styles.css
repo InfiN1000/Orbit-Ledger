@@ -984,4 +984,5 @@ body.auth-page .auth-wrap:after { background:radial-gradient(ellipse at 50% 50%,
 @keyframes page-enter { from { opacity:0;transform:translateY(10px) } to { opacity:1;transform:translateY(0) } }
 #v.page-enter { animation:page-enter .32s cubic-bezier(.2,.7,.25,1) both }
 @media(prefers-reduced-motion:reduce) { #v.page-enter { animation:none } }
+:root[data-theme="dark"] .auth-eyebrow { color:#b5e2e9 }
 

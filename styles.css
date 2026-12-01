@@ -981,6 +981,20 @@ body.auth-page .auth-wrap:after { background:radial-gradient(ellipse at 50% 50%,
 :root[data-theme="dark"] .records-empty span { color:#b5e2e9 }
 :root[data-theme="dark"] .records-empty b { color:#edf2ef }
 :root[data-theme="dark"] .records-empty small { color:#b1c4c5 }
+.dash-charts { align-items:stretch;gap:18px }
+.chart-panel { display:flex;flex-direction:column;min-height:334px;padding:22px 24px }
+.chart-panel .panel-heading { flex:0 0 auto;min-height:48px;gap:16px;margin-bottom:16px }
+.chart-panel .panel-heading h2 { line-height:1.2 }
+.chart-panel .panel-count { flex:0 0 auto;white-space:nowrap }
+.activity-chart { flex:0 0 190px;height:190px;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);padding:8px 8px 0 }
+.activity-column { justify-content:flex-end;gap:6px }
+.activity-value { min-height:16px;line-height:16px;font-size:12px;text-align:center }
+.activity-track { height:130px }
+.activity-label { padding:0;line-height:16px;text-align:center }
+.chart-summary { flex:0 0 auto;min-height:20px;margin-top:12px;line-height:20px }
+.mix-chart { flex:1;min-height:210px;justify-content:space-evenly;gap:clamp(16px,2vw,28px) }
+.mix-legend { min-width:0;flex:1 }
+@media(max-width:780px) { .dash-charts { grid-template-columns:1fr } }
 @keyframes page-enter { from { opacity:0;transform:translateY(10px) } to { opacity:1;transform:translateY(0) } }
 #v.page-enter { animation:page-enter .32s cubic-bezier(.2,.7,.25,1) both }
 @media(prefers-reduced-motion:reduce) { #v.page-enter { animation:none } }

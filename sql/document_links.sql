@@ -14,6 +14,15 @@ create table if not exists public.document_links (
     check (from_id <> to_id)
 );
 
+-- Keep relationship types current when upgrading an existing installation.
+alter table public.document_links
+    drop constraint if exists document_links_link_type_check;
+alter table public.document_links
+    add constraint document_links_link_type_check check (link_type in (
+        'pr_to_po', 'po_to_dv', 'po_to_stock', 'stock_to_slc', 'card_to_pr',
+        'dv_to_liquidation', 'support_to_flow'
+    ));
+
 create index if not exists document_links_from_idx on public.document_links(from_id);
 create index if not exists document_links_to_idx on public.document_links(to_id);
 
